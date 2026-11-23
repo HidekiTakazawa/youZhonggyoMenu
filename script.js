@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
       ],
       appUrl:
-        "https://script.google.com/macros/s/AKfycbwxH4rEBVRedkuirpP7hPv1D0Jh3QpZZSm3wpQg1k04MY-KOFBMjhI7HJhPkNhBp3s/exec", // あなたのアプリ1への実際のURLに置き換えてください
+        "https://script.google.com/macros/s/AKfycbzNqUAp0Ab9C6imG-U2NpVf-5T8nmXfhWu-xJkMCMOAstnLQbWf95QDrZM7hxxoDbnM/exec", // あなたのアプリ1への実際のURLに置き換えてください
     },
     {
       id: "tango-trainer", // 例: アプリ2のID

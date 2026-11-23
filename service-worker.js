@@ -1,5 +1,5 @@
 // キャッシュするファイルの名前とバージョンを定義
-const CACHE_NAME = 'youzhongguo-app-showcase-v15';
+const CACHE_NAME = 'youzhongguo-app-showcase-v16';
 // キャッシュするファイルのリスト
 const urlsToCache = [
   './', // index.html を示す
