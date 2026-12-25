@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
       appUrl: "https://script.google.com/macros/s/AKfycbz0IhZ9xWXwJMPgbMRjBjjWq9zmc1RvjXAZ_cL_ResBLzTtZbEtJAKGCHkPSEkj-g/exec", // あなたのアプリ2への実際のURLに置き換えてください
     },
     {
-      id: "newtango-trainer", // 例: アプリ2のID
+      id: "newtango-trainer", // 例: アプリ3のID
       name: "App➂新単語カード",
 
       description:
@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
       appUrl: "https://script.google.com/macros/s/AKfycbxnL-p8vg_0bOWnz7A-S2Qfp3atAPzwZcOP66exqwff_4ic9pI1QOVxocyd5tmCfjaXxA/exec", // あなたのアプリ2への実際のURLに置き換えてください
     },
     {
-      id: "sentence-builder", // 例: アプリ3のID
+      id: "sentence-builder", // 例: アプリ4のID
       name: "App④トレーニングクイズ（4択問題）",
       description:
         "各々の課で学習したことを4択問題のクイズ形式で表示するアプリです。",
@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "https://hidekitakazawa.github.io/youzhongguo4Taku/", // あなたのアプリ3への実際のURLに置き換えてください
     },
     {
-        id: "omakenochizuapp", // 例: アプリ4のID
+        id: "omakenochizuapp", // 例: アプリ5のID
         name: "App⑤中国地図",
         description: "中国大陸について学習するアプリです。中国各地の情報はAIから得ています。関連するyoutubeにジャンプする機能もあります。",
         images: [
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
         appUrl: "https://script.google.com/macros/s/AKfycbye75vr_sq9t0qbGTN5fxnvWIl3v4vpQObWKv4rKMYOMQNGfkNU_DJ1lL266JgkaQji7w/exec" // あなたのアプリ4への実際のURLに置き換えてください
     },
     {
-        id: "cyuugokugobunnpou4taku", // 例: アプリ4のID
+        id: "cyuugokugobunnpou4taku", // 例: アプリ6のID
         name: "App⑥中国文法4択",
         description: "中国語の文法知識を4択問題で学習するアプリです。艾老师がnotebookLMというAIを利用して作られました。文法の理解を助ける画像、スライドを見る機能もあります。",
         images: [
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         appUrl: "https://tamagenai.github.io/YUFA/" // あなたのアプリ4への実際のURLに置き換えてください
     },
     {
-        id: "ziyouShuShuo", // 例: アプリ4のID
+        id: "ziyouShuShuo", // 例: アプリ7のID
         name: "App⑦自由说中文",
         description: "気になる中国語の文章を正しく発音できるかチェックするアプリです。中国語文章を入力して、何回も発音を聞きましょう。その後、中国語の発音練習に進みます。自分の勉強の記録をクリップボードにコピーする機能もあります。",
         images: [
@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     },
     {
-        id: "youZhongguohuihua", // 例: アプリ4のID
+        id: "youZhongguohuihua", // 例: アプリ8のID
         name: "App⑧游中国会话",
         description:
         "各課の会話文が各ページに掲載されており、それぞれ音声の確認ができます。",
@@ -176,6 +176,83 @@ document.addEventListener("DOMContentLoaded", () => {
         // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
       ],
         appUrl: "https://hidekitakazawa.github.io/youZhongguoHuihua/"
+
+    },
+    {
+        id: "zhongwenshengcilocal", // 例: アプリ9のID
+        name: "App⑨中文生词·Local",
+        description:
+        "·自分専用の単語帳を作ることができます。　スマホで撮影した画像を読み込ませて、画像を解析して中国語単語ピンイン、日本語訳、例文3種類を作成します。",
+      images: [
+        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
+        {
+          src: "images/中文生词初期画面.jpg",
+          caption:
+            "自分専用の単語帳が一覧表示されます。フラッシュカードを選択しての学習もできます。単語はそれぞれ、中国語の音声を聞くこと、クリップボードにコピーする機能、お気に入りに登録する機能、削除する機能を持ちます。",
+        },
+        {
+          src: "images/中文生词画像.jpg",
+          caption:
+            "覚えたい単語を手書きで書いたものをスマホで撮った一例です。この例では、中国語の単語以外に、ピンイン、日本語訳も書かれていますが、中国語の単語だけでもOKです。",
+        },
+
+        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
+      ],
+        appUrl: "https://script.google.com/macros/s/AKfycbx-614QPKxJUBombiqPoSHJkhSJouS2yVxPpAcAJvzQl5aS97g01Deljgsrcd4O8qZ9Jw/exec"
+
+    },
+    {
+        id: "zhongwenge", // 例: アプリ10のID
+        name: "App⑩中国歌",
+        description:
+        "中国語の語彙を増やしたい。中国の歌は良い教材だ。youtubeで歌を楽しむ機能と、歌で使用されている中国語の単語を学習する機能があります。",
+      images: [
+        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
+        {
+          src: "images/中国歌初期画面.jpg",
+          caption:
+            "登録されている歌が一覧表示されています。",
+        },
+        {
+          src: "images/中国歌YouTube.jpg",
+          caption:
+            "Youtubeで歌を聴く　ボタンを押せばYoutubeにジャンプします。アプリ管理者が選んだ歌のYoutube動画が表示されます。もっと良いものがあれば、アプリ管理者に知らせてください。",
+        },
+        {
+          src: "images/中国歌単語.jpg",
+          caption:
+            "歌で使われている中国語の単語を学習できます。",
+        }
+        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
+      ],
+        appUrl: "https://script.google.com/macros/s/AKfycbzaGelc5EgAuk9Ufeazjg-KANsjojx8cRkuZnbhIzRG8DPpItLNADgcg1pKBYIc9lneaw/exec"
+
+    },
+    {
+        id: "zhongwentangshi", // 例: アプリ11のID
+        name: "App⑪中国漢詩",
+        description:
+        "中国の小学生が暗記するという唐诗三百首を僕らも暗記して中国語の語彙を増やしたい。",
+      images: [
+        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
+        {
+          src: "images/漢詩初期画面.jpg",
+          caption:
+            "登録されている漢詩が一覧表示されています。登録されている詩人の一覧機能もあります。",
+        },
+        {
+          src: "images/漢詩全文.jpg",
+          caption:
+            "一覧から詩を選択すると漢詩の全文がピンイン付きで表示されます。読み込んで再生のボタンを押すと感情豊かにAIが漢詩を読み上げてくれます。",
+        },
+        {
+          src: "images/漢詩単語.jpg",
+          caption:
+            "漢詩で使われている中国語の単語を学習できます。",
+        }
+        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
+      ],
+        appUrl: "https://script.google.com/macros/s/AKfycbw8vpr_Xw4OLbfOixENv0W4ClTbAmBJHv2yKnIcu7iHgkSYK0DW8nXqIrmr7DoT2tI/exec"
 
     }
   ];
