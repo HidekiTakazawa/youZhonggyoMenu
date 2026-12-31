@@ -19,11 +19,24 @@
 </head>
 <body>
     <header>
-        <h1>アプリ使用マニュアル(11種)</h1>
+        <h1 id="page-title">アプリ使用マニュアル<span id="app-count"></span></h1>
     </header>
 
-    <main id="app-list-container">
-        <!-- アプリ紹介セクションはここにJavaScriptで動的に生成されます -->
+    <main>
+        <!-- 初期表示: アプリ一覧ビュー -->
+        <section id="app-overview-view" class="app-overview-view" aria-label="アプリ一覧">
+            <p class="overview-intro">アプリ名または「アプリを開く」から直接起動できます。使い方は「詳細を見る」で確認できます。</p>
+            <div id="app-overview-grid" class="app-overview-grid">
+                <!-- アプリ一覧カードはここにJavaScriptで動的に生成されます -->
+            </div>
+        </section>
+
+        <!-- 詳細表示: 現在のアプリ紹介ビュー -->
+        <section id="app-detail-view" class="app-detail-view" aria-label="アプリ詳細" hidden>
+            <div id="app-detail-container">
+                <!-- 選択されたアプリの詳細紹介はここにJavaScriptで動的に生成されます -->
+            </div>
+        </section>
     </main>
 
     <footer>

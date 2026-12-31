@@ -2,42 +2,43 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ----- ここから編集してください -----
   // 各アプリの情報を記述します。
-  // id: HTML要素のID接頭辞として使用 (ユニークな文字列にしてください)
+  // id: HTML要素のIDやURLハッシュとして使用 (ユニークな英数字の文字列にしてください)
   // name: アプリの正式名称
-  // description: アプリの簡単な紹介文
-  // images: 表示する画像の配列。各画像は { src: "画像のパス", caption: "画像の説明文" } の形式です。
+  // summary: 一覧画面に表示する短い概要（省略した場合は description が使われます）
+  // description: 詳細画面に表示するアプリの紹介文
+  // images: 詳細画面に表示する画像の配列。各画像は { src: "画像のパス", caption: "画像の説明文" } の形式です。
   //         画像パスは "images/ファイル名.png" のように指定します。
   // appUrl: アプリへジャンプするためのURL
   const appsData = [
     {
-      id: "chinese-conversation-master", // 例: アプリ1のID
+      id: "chinese-conversation-master",
       name: "App①教科書の会話文",
+      summary:
+        "各課の会話文を確認し、中国語の音声を聴きながら学習できるアプリです。",
       description:
         "各課の会話文が各ページに掲載されており、それぞれ音声の確認ができます。",
       images: [
-        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
         {
           src: "images/本文初期画面.jpg",
-          caption: "先頭のレッスンの内容が選択されています。学びたいレッスンを選択できます。中国語の文章をクリックすると中国語の音色が流れます。　上部の単語をクリックすれば単語カードアプリにジャンプします。",
+          caption:
+            "先頭のレッスンの内容が選択されています。学びたいレッスンを選択できます。中国語の文章をクリックすると中国語の音色が流れます。　上部の単語をクリックすれば単語カードアプリにジャンプします。",
         },
-        
-        
-        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
       ],
       appUrl:
-        "https://script.google.com/macros/s/AKfycbzNqUAp0Ab9C6imG-U2NpVf-5T8nmXfhWu-xJkMCMOAstnLQbWf95QDrZM7hxxoDbnM/exec", // あなたのアプリ1への実際のURLに置き換えてください
+        "https://script.google.com/macros/s/AKfycbzNqUAp0Ab9C6imG-U2NpVf-5T8nmXfhWu-xJkMCMOAstnLQbWf95QDrZM7hxxoDbnM/exec",
     },
     {
-      id: "tango-trainer", // 例: アプリ2のID
+      id: "tango-trainer",
       name: "App②単語カード",
-
-      description: "「日本語」ー＞「中国語・ピンイン」の順に、単語カード形式で新出語句が次々と表示され、同時に音声の確認ができます。検索欄で単語を検索することも可能です(電子辞書機能)。「ピンイン入力」にチェックを入れると、ピンインで中国語を入力する問題形式になります。",
+      summary:
+        "日本語→中国語・ピンインの単語カード学習。音声確認・辞書検索・ピンイン入力問題に対応。",
+      description:
+        "「日本語」ー＞「中国語・ピンイン」の順に、単語カード形式で新出語句が次々と表示され、同時に音声の確認ができます。検索欄で単語を検索することも可能です(電子辞書機能)。「ピンイン入力」にチェックを入れると、ピンインで中国語を入力する問題形式になります。",
       images: [
         {
           src: "images/単語初期画面.jpg",
           caption: "初期画面　下一个をクリックすれば問題が表示されます。",
         },
-        
         {
           src: "images/単語カード1.jpg",
           caption:
@@ -47,23 +48,23 @@ document.addEventListener("DOMContentLoaded", () => {
           src: "images/単語カード2.jpg",
           caption: "中国語が表示されると同時に中国語の音声が流れます。",
         },
-        
-        
       ],
-      appUrl: "https://script.google.com/macros/s/AKfycbz0IhZ9xWXwJMPgbMRjBjjWq9zmc1RvjXAZ_cL_ResBLzTtZbEtJAKGCHkPSEkj-g/exec", // あなたのアプリ2への実際のURLに置き換えてください
+      appUrl:
+        "https://script.google.com/macros/s/AKfycbz0IhZ9xWXwJMPgbMRjBjjWq9zmc1RvjXAZ_cL_ResBLzTtZbEtJAKGCHkPSEkj-g/exec",
     },
     {
-      id: "newtango-trainer", // 例: アプリ3のID
+      id: "newtango-trainer",
       name: "App➂新単語カード",
-
+      summary:
+        "表裏切替・レッスン一覧・全課検索・My単語帳機能を備えた多機能な単語カードアプリ。",
       description:
         "単語学習画面は、主に以下の3つのエリアに分かれています。上部メニュー: 「テストモードへ」の切り替え、レッスン選択、一覧表示。中央「カード」画面: 単語の学習エリア。下部メニュー: 「学習」「My帳」「検索」「登録」の主要機能。　このアプリは艾老师がAIと相談して作られました。",
       images: [
         {
           src: "images/新単語初期画面.jpg",
-          caption: "初期画面　先頭のレッスンの日本語訳がカード形式で表示されます。カードの表を日本語訳にするか中国語にするかの選択もできます",
+          caption:
+            "初期画面　先頭のレッスンの日本語訳がカード形式で表示されます。カードの表を日本語訳にするか中国語にするかの選択もできます",
         },
-        
         {
           src: "images/新単語一覧.jpg",
           caption:
@@ -76,92 +77,107 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           src: "images/新単語my単語帳.jpg",
-          caption: "下部メニューの「My帳」をクリックすれば、登録されているMy単語帳が表示されます。フラッシュカード形式と、一覧形式で表示できます。",
+          caption:
+            "下部メニューの「My帳」をクリックすれば、登録されているMy単語帳が表示されます。フラッシュカード形式と、一覧形式で表示できます。",
         },
-        
-        
       ],
-      appUrl: "https://script.google.com/macros/s/AKfycbxnL-p8vg_0bOWnz7A-S2Qfp3atAPzwZcOP66exqwff_4ic9pI1QOVxocyd5tmCfjaXxA/exec", // あなたのアプリ2への実際のURLに置き換えてください
+      appUrl:
+        "https://script.google.com/macros/s/AKfycbxnL-p8vg_0bOWnz7A-S2Qfp3atAPzwZcOP66exqwff_4ic9pI1QOVxocyd5tmCfjaXxA/exec",
     },
     {
-      id: "sentence-builder", // 例: アプリ4のID
+      id: "sentence-builder",
       name: "App④トレーニングクイズ（4択問題）",
+      summary:
+        "各課の学習内容を4択クイズで復習。AI作成の画像・スライド・音声解説も見られます。",
       description:
         "各々の課で学習したことを4択問題のクイズ形式で表示するアプリです。",
       images: [
         {
           src: "images/四択初期画面.jpg",
-          caption: "クイズ一覧画面が表示されます。学習したいレッスンを選んでタップしましょう。",
+          caption:
+            "クイズ一覧画面が表示されます。学習したいレッスンを選んでタップしましょう。",
         },
         {
           src: "images/四択問題表示.jpg",
-          caption: "問題が表示されて、それに対する解答が表示されます。正しいものを選択してタップする。画面の上部にはAIが作成した画像、スライド、音声解説にアクセスするためのボタンがあります。クリックしてみましょう。",
+          caption:
+            "問題が表示されて、それに対する解答が表示されます。正しいものを選択してタップする。画面の上部にはAIが作成した画像、スライド、音声解説にアクセスするためのボタンがあります。クリックしてみましょう。",
         },
-        
-        
+      ],
+      appUrl: "https://hidekitakazawa.github.io/youzhongguo4Taku/",
+    },
+    {
+      id: "omakenochizuapp",
+      name: "App⑤中国地図",
+      summary:
+        "中国各地の省の情報を地図から学べ、関連するYouTube動画へも移動できるアプリです。",
+      description:
+        "中国大陸について学習するアプリです。中国各地の情報はAIから得ています。関連するyoutubeにジャンプする機能もあります。",
+      images: [
+        {
+          src: "images/紹介画像１.jpg",
+          caption:
+            "アプリの初期画面です。いろいろな省の情報を見ることができます。",
+        },
       ],
       appUrl:
-        "https://hidekitakazawa.github.io/youzhongguo4Taku/", // あなたのアプリ3への実際のURLに置き換えてください
+        "https://script.google.com/macros/s/AKfycbye75vr_sq9t0qbGTN5fxnvWIl3v4vpQObWKv4rKMYOMQNGfkNU_DJ1lL266JgkaQji7w/exec",
     },
     {
-        id: "omakenochizuapp", // 例: アプリ5のID
-        name: "App⑤中国地図",
-        description: "中国大陸について学習するアプリです。中国各地の情報はAIから得ています。関連するyoutubeにジャンプする機能もあります。",
-        images: [
-            { src: "images/紹介画像１.jpg",
-              caption: "アプリの初期画面です。いろいろな省の情報を見ることができます。"
-            },
-            
-           
-        ],
-        appUrl: "https://script.google.com/macros/s/AKfycbye75vr_sq9t0qbGTN5fxnvWIl3v4vpQObWKv4rKMYOMQNGfkNU_DJ1lL266JgkaQji7w/exec" // あなたのアプリ4への実際のURLに置き換えてください
+      id: "cyuugokugobunnpou4taku",
+      name: "App⑥中国文法4択",
+      summary:
+        "中国語の文法を4択問題で学習でき、理解を助ける画像やスライドも確認できます。",
+      description:
+        "中国語の文法知識を4択問題で学習するアプリです。艾老师がnotebookLMというAIを利用して作られました。文法の理解を助ける画像、スライドを見る機能もあります。",
+      images: [
+        {
+          src: "images/文法アプリ初期画面.jpg",
+          caption: "アプリの初期画面です。学習する文法の課題を選択します。",
+        },
+        {
+          src: "images/連動文.jpg",
+          caption:
+            "連動文を選んだ時の画面です。4択問題を楽しむことができます。上部に、画像、スライドのボタンがあります。",
+        },
+        {
+          src: "images/連動文画像.jpg",
+          caption: "画像ボタンをクリックしたときに表示されます。",
+        },
+      ],
+      appUrl: "https://tamagenai.github.io/YUFA/",
     },
     {
-        id: "cyuugokugobunnpou4taku", // 例: アプリ6のID
-        name: "App⑥中国文法4択",
-        description: "中国語の文法知識を4択問題で学習するアプリです。艾老师がnotebookLMというAIを利用して作られました。文法の理解を助ける画像、スライドを見る機能もあります。",
-        images: [
-            { src: "images/文法アプリ初期画面.jpg",
-              caption: "アプリの初期画面です。学習する文法の課題を選択します。"
-            },
-            { src: "images/連動文.jpg",
-              caption: "連動文を選んだ時の画面です。4択問題を楽しむことができます。上部に、画像、スライドのボタンがあります。"
-            },
-            { src: "images/連動文画像.jpg",
-              caption: "画像ボタンをクリックしたときに表示されます。"
-            },
-            
-           
-        ],
-        appUrl: "https://tamagenai.github.io/YUFA/" // あなたのアプリ4への実際のURLに置き換えてください
+      id: "ziyouShuShuo",
+      name: "App⑦自由说中文",
+      summary:
+        "入力した中国語の発音を聴いてから音声入力で発音チェック＆練習記録をコピーできるアプリ。",
+      description:
+        "気になる中国語の文章を正しく発音できるかチェックするアプリです。中国語文章を入力して、何回も発音を聞きましょう。その後、中国語の発音練習に進みます。自分の勉強の記録をクリップボードにコピーする機能もあります。",
+      images: [
+        {
+          src: "images/自由说说初期画面.jpg",
+          caption: "アプリの初期画面です。",
+        },
+        {
+          src: "images/自由说说音声入力1.jpg",
+          caption:
+            "聞くボタンで、音声を聞きます。音声入力ボタンをクリックすると、入力モードになり、音声入力ができます。ボタンの背景色は赤に変わり、レコード中と表示されます。",
+        },
+        {
+          src: "images/自由说说音声入力２.jpg",
+          caption: "音声入力が終われば、判定結果が表示されます。",
+        },
+      ],
+      appUrl: "https://hidekitakazawa.github.io/htCyonwenVoiceIn/",
     },
     {
-        id: "ziyouShuShuo", // 例: アプリ7のID
-        name: "App⑦自由说中文",
-        description: "気になる中国語の文章を正しく発音できるかチェックするアプリです。中国語文章を入力して、何回も発音を聞きましょう。その後、中国語の発音練習に進みます。自分の勉強の記録をクリップボードにコピーする機能もあります。",
-        images: [
-            { src: "images/自由说说初期画面.jpg",
-              caption: "アプリの初期画面です。"
-            },
-            { src: "images/自由说说音声入力1.jpg",
-              caption: "聞くボタンで、音声を聞きます。音声入力ボタンをクリックすると、入力モードになり、音声入力ができます。ボタンの背景色は赤に変わり、レコード中と表示されます。"
-            },
-            { src: "images/自由说说音声入力２.jpg",
-              caption: "音声入力が終われば、判定結果が表示されます。"
-            },
-            
-           
-        ],
-        appUrl: "https://hidekitakazawa.github.io/htCyonwenVoiceIn/"
-
-    },
-    {
-        id: "youZhongguohuihua", // 例: アプリ8のID
-        name: "App⑧游中国会话",
-        description:
+      id: "youZhongguohuihua",
+      name: "App⑧游中国会话",
+      summary:
+        "各課の会話文の音声確認に加え、音声入力による発音評価と練習記録のコピーができます。",
+      description:
         "各課の会話文が各ページに掲載されており、それぞれ音声の確認ができます。",
       images: [
-        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
         {
           src: "images/会話初期画面.jpg",
           caption:
@@ -172,19 +188,17 @@ document.addEventListener("DOMContentLoaded", () => {
           caption:
             "PRACTICEボタンをクリックすると音声入力モードになります。例文を音声入力するとあなたの発音を評価してくれます。上部の音声入力練習記録をコピー　ボタンをキリックするとクリップボードに練習記録をコピーできます。",
         },
-
-        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
       ],
-        appUrl: "https://hidekitakazawa.github.io/youZhongguoHuihua/"
-
+      appUrl: "https://hidekitakazawa.github.io/youZhongguoHuihua/",
     },
     {
-        id: "zhongwenshengcilocal", // 例: アプリ9のID
-        name: "App⑨中文生词·Local",
-        description:
+      id: "zhongwenshengcilocal",
+      name: "App⑨中文生词·Local",
+      summary:
+        "撮影した写真からAI解析で自分専用の単語帳を作成。音声再生やフラッシュカード学習に対応。",
+      description:
         "·自分専用の単語帳を作ることができます。　スマホで撮影した画像を読み込ませて、画像を解析して中国語単語ピンイン、日本語訳、例文3種類を作成します。",
       images: [
-        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
         {
           src: "images/中文生词初期画面.jpg",
           caption:
@@ -195,23 +209,21 @@ document.addEventListener("DOMContentLoaded", () => {
           caption:
             "覚えたい単語を手書きで書いたものをスマホで撮った一例です。この例では、中国語の単語以外に、ピンイン、日本語訳も書かれていますが、中国語の単語だけでもOKです。",
         },
-
-        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
       ],
-        appUrl: "https://script.google.com/macros/s/AKfycbx-614QPKxJUBombiqPoSHJkhSJouS2yVxPpAcAJvzQl5aS97g01Deljgsrcd4O8qZ9Jw/exec"
-
+      appUrl:
+        "https://script.google.com/macros/s/AKfycbx-614QPKxJUBombiqPoSHJkhSJouS2yVxPpAcAJvzQl5aS97g01Deljgsrcd4O8qZ9Jw/exec",
     },
     {
-        id: "zhongwenge", // 例: アプリ10のID
-        name: "App⑩中国歌",
-        description:
+      id: "zhongwenge",
+      name: "App⑩中国歌",
+      summary:
+        "中国の歌をYouTubeで楽しみながら、歌で使われている中国語の単語を学習できるアプリです。",
+      description:
         "中国語の語彙を増やしたい。中国の歌は良い教材だ。youtubeで歌を楽しむ機能と、歌で使用されている中国語の単語を学習する機能があります。",
       images: [
-        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
         {
           src: "images/中国歌初期画面.jpg",
-          caption:
-            "登録されている歌が一覧表示されています。",
+          caption: "登録されている歌が一覧表示されています。",
         },
         {
           src: "images/中国歌YouTube.jpg",
@@ -220,21 +232,20 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           src: "images/中国歌単語.jpg",
-          caption:
-            "歌で使われている中国語の単語を学習できます。",
-        }
-        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
+          caption: "歌で使われている中国語の単語を学習できます。",
+        },
       ],
-        appUrl: "https://script.google.com/macros/s/AKfycbzaGelc5EgAuk9Ufeazjg-KANsjojx8cRkuZnbhIzRG8DPpItLNADgcg1pKBYIc9lneaw/exec"
-
+      appUrl:
+        "https://script.google.com/macros/s/AKfycbzaGelc5EgAuk9Ufeazjg-KANsjojx8cRkuZnbhIzRG8DPpItLNADgcg1pKBYIc9lneaw/exec",
     },
     {
-        id: "zhongwentangshi", // 例: アプリ11のID
-        name: "App⑪中国漢詩",
-        description:
+      id: "zhongwentangshi",
+      name: "App⑪中国漢詩",
+      summary:
+        "唐詩三百首のピンイン付き全文表示・AIによる感情豊かな朗読・単語学習ができるアプリです。",
+      description:
         "中国の小学生が暗記するという唐诗三百首を僕らも暗記して中国語の語彙を増やしたい。",
       images: [
-        // { src: "images/honbunIni.jpg", caption: "初期表示画面：最初の学習内容が表示されます。" },
         {
           src: "images/漢詩初期画面.jpg",
           caption:
@@ -247,30 +258,166 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           src: "images/漢詩単語.jpg",
-          caption:
-            "漢詩で使われている中国語の単語を学習できます。",
-        }
-        // { src: "images/app1_screen3.png", caption: "テスト結果：間違えた単語を復習できます。" }
+          caption: "漢詩で使われている中国語の単語を学習できます。",
+        },
       ],
-        appUrl: "https://script.google.com/macros/s/AKfycbw8vpr_Xw4OLbfOixENv0W4ClTbAmBJHv2yKnIcu7iHgkSYK0DW8nXqIrmr7DoT2tI/exec"
-
-    }
+      appUrl:
+        "https://script.google.com/macros/s/AKfycbw8vpr_Xw4OLbfOixENv0W4ClTbAmBJHv2yKnIcu7iHgkSYK0DW8nXqIrmr7DoT2tI/exec",
+    },
   ];
   // ----- ここまで編集してください -----
 
-  const appListContainer = document.getElementById("app-list-container");
-  if (!appListContainer) {
-    console.error(
-      'Error: App list container (id="app-list-container") not found in HTML.',
-    );
+  const appCountElement = document.getElementById("app-count");
+  const overviewView = document.getElementById("app-overview-view");
+  const overviewGrid = document.getElementById("app-overview-grid");
+  const detailView = document.getElementById("app-detail-view");
+  const detailContainer = document.getElementById("app-detail-container");
+
+  if (!overviewView || !overviewGrid || !detailView || !detailContainer) {
+    console.error("Error: Required app containers were not found in HTML.");
     return;
   }
 
-  appsData.forEach((appData) => {
-    const showcaseItem = createAppShowcaseElement(appData);
-    appListContainer.appendChild(showcaseItem);
-  });
+  // ヘッダーに現在のアプリ件数を自動反映
+  if (appCountElement) {
+    appCountElement.textContent = `(${appsData.length}種)`;
+  }
 
+  let savedOverviewScrollY = 0;
+
+  // iPhoneでの動作を考慮した外部アプリ遷移ヘルパー
+  function openAppUrl(event, url) {
+    event.preventDefault();
+    const newWindow = window.open(url, "_blank", "noopener,noreferrer");
+    if (
+      !newWindow ||
+      newWindow.closed ||
+      typeof newWindow.closed === "undefined"
+    ) {
+      window.location.href = url;
+    }
+  }
+
+  // 一覧カードを生成
+  function createAppOverviewCard(appData) {
+    const card = document.createElement("article");
+    card.className = "app-overview-card";
+
+    const header = document.createElement("div");
+    header.className = "overview-card-header";
+
+    const title = document.createElement("h2");
+    title.className = "overview-card-title";
+
+    const titleLink = document.createElement("a");
+    titleLink.className = "overview-card-title-link";
+    titleLink.href = appData.appUrl;
+    titleLink.target = "_blank";
+    titleLink.rel = "noopener noreferrer";
+    titleLink.textContent = appData.name;
+    titleLink.title = `「${appData.name}」を開く`;
+
+    const externalIcon = document.createElement("span");
+    externalIcon.className = "external-icon";
+    externalIcon.setAttribute("aria-hidden", "true");
+    externalIcon.textContent = "↗";
+    titleLink.appendChild(externalIcon);
+
+    titleLink.addEventListener("click", (event) =>
+      openAppUrl(event, appData.appUrl),
+    );
+    title.appendChild(titleLink);
+    header.appendChild(title);
+    card.appendChild(header);
+
+    const summary = document.createElement("p");
+    summary.className = "overview-card-summary";
+    summary.textContent = appData.summary || appData.description;
+    card.appendChild(summary);
+
+    const actions = document.createElement("div");
+    actions.className = "overview-card-actions";
+
+    const detailButton = document.createElement("button");
+    detailButton.type = "button";
+    detailButton.className = "btn btn-detail";
+    detailButton.textContent = "詳細を見る";
+    detailButton.addEventListener("click", () => {
+      savedOverviewScrollY = window.scrollY;
+      navigateToDetail(appData.id);
+    });
+    actions.appendChild(detailButton);
+
+    const launchLink = document.createElement("a");
+    launchLink.className = "btn btn-launch";
+    launchLink.href = appData.appUrl;
+    launchLink.target = "_blank";
+    launchLink.rel = "noopener noreferrer";
+    launchLink.textContent = "アプリを開く ↗";
+    launchLink.addEventListener("click", (event) =>
+      openAppUrl(event, appData.appUrl),
+    );
+    actions.appendChild(launchLink);
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  // 一覧ビューを描画
+  function renderOverview() {
+    overviewGrid.innerHTML = "";
+    appsData.forEach((appData) => {
+      overviewGrid.appendChild(createAppOverviewCard(appData));
+    });
+  }
+
+  // 詳細ビュー用のナビゲーションバー（一覧へ戻る＋前後アプリ移動）を生成
+  function createDetailNavBar(appIndex, isBottom = false) {
+    const nav = document.createElement("div");
+    nav.className = isBottom
+      ? "detail-nav-bar detail-nav-bar--bottom"
+      : "detail-nav-bar";
+
+    const backButton = document.createElement("button");
+    backButton.type = "button";
+    backButton.className = "btn btn-back";
+    backButton.textContent = "← 一覧に戻る";
+    backButton.addEventListener("click", navigateToOverview);
+    nav.appendChild(backButton);
+
+    const pager = document.createElement("div");
+    pager.className = "detail-pager";
+
+    const prevAppBtn = document.createElement("button");
+    prevAppBtn.type = "button";
+    prevAppBtn.className = "btn btn-pager";
+    prevAppBtn.textContent = "◀ 前のアプリ";
+    prevAppBtn.disabled = appIndex <= 0;
+    if (appIndex > 0) {
+      prevAppBtn.addEventListener("click", () => {
+        navigateToDetail(appsData[appIndex - 1].id);
+      });
+    }
+
+    const nextAppBtn = document.createElement("button");
+    nextAppBtn.type = "button";
+    nextAppBtn.className = "btn btn-pager";
+    nextAppBtn.textContent = "次のアプリ ▶";
+    nextAppBtn.disabled = appIndex >= appsData.length - 1;
+    if (appIndex < appsData.length - 1) {
+      nextAppBtn.addEventListener("click", () => {
+        navigateToDetail(appsData[appIndex + 1].id);
+      });
+    }
+
+    pager.appendChild(prevAppBtn);
+    pager.appendChild(nextAppBtn);
+    nav.appendChild(pager);
+
+    return nav;
+  }
+
+  // 既存のアプリ詳細紹介要素を生成
   function createAppShowcaseElement(appData) {
     const item = document.createElement("div");
     item.className = "app-showcase-item";
@@ -293,7 +440,7 @@ document.addEventListener("DOMContentLoaded", () => {
     imageContainer.className = "image-container";
     const imageElement = document.createElement("img");
     imageElement.className = "slider-image";
-    imageElement.alt = `${appData.name} screenshot`; // 初期alt
+    imageElement.alt = `${appData.name} screenshot`;
     imageContainer.appendChild(imageElement);
     sliderElement.appendChild(imageContainer);
 
@@ -304,48 +451,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const controlsElement = document.createElement("div");
     controlsElement.className = "slider-controls";
     const prevButton = document.createElement("button");
+    prevButton.type = "button";
     prevButton.className = "prev-btn";
     prevButton.textContent = "◀ Back";
+
+    const counterElement = document.createElement("span");
+    counterElement.className = "slider-counter";
+
     const nextButton = document.createElement("button");
+    nextButton.type = "button";
     nextButton.className = "next-btn";
     nextButton.textContent = "Next ▶";
+
     controlsElement.appendChild(prevButton);
+    controlsElement.appendChild(counterElement);
     controlsElement.appendChild(nextButton);
     sliderElement.appendChild(controlsElement);
 
     item.appendChild(sliderElement);
 
+    const linkWrapper = document.createElement("div");
+    linkWrapper.className = "app-link-wrapper";
     const linkElement = document.createElement("a");
     linkElement.className = "app-link";
-    // linkElement.href = appData.appUrl;
-    linkElement.textContent = `「${appData.name}」へ`;
-    // linkElement.target = '_blank'; // 新しいタブで開く
-    // linkElement.rel = 'noopener noreferrer'; // セキュリティ対策
-    // iPhoneでの動作を考慮し、クリックイベントで window.open を使用
-    linkElement.addEventListener("click", (event) => {
-      event.preventDefault(); // aタグのデフォルトの遷移を防ぎます
-
-      // window.open() を使用して新しいタブで開く
-      // 'noopener,noreferrer' はセキュリティ上の推奨事項です
-      const newWindow = window.open(
-        appData.appUrl,
-        "_blank",
-        "noopener,noreferrer",
-      );
-
-      // ポップアップがブロックされた場合のフォールバック（任意）
-      if (
-        !newWindow ||
-        newWindow.closed ||
-        typeof newWindow.closed === "undefined"
-      ) {
-        // ユーザーに通知するか、同じウィンドウで開くなどの代替手段を検討
-        // alert('新しいタブを開けませんでした。ポップアップブロックの設定を確認してください。\nまたは、以下のURLを直接ブラウザで開いてください：\n' + appData.appUrl);
-        // もしポップアップブロックで開けない場合、同じタブで開くことを試みる
-        // window.location.href = appData.appUrl;
-      }
-    });
-    item.appendChild(linkElement);
+    linkElement.href = appData.appUrl;
+    linkElement.target = "_blank";
+    linkElement.rel = "noopener noreferrer";
+    linkElement.textContent = `「${appData.name}」へ ↗`;
+    linkElement.addEventListener("click", (event) =>
+      openAppUrl(event, appData.appUrl),
+    );
+    linkWrapper.appendChild(linkElement);
+    item.appendChild(linkWrapper);
 
     // スライダーの状態とロジック
     let currentImageIndex = 0;
@@ -355,15 +492,11 @@ document.addEventListener("DOMContentLoaded", () => {
         imageContainer.innerHTML =
           '<p style="padding: 20px; color: #777;">このアプリの画像はまだありません。</p>';
         captionElement.textContent = "";
-        prevButton.style.display = "none"; // 画像がない場合はボタンも非表示
-        nextButton.style.display = "none";
+        controlsElement.style.display = "none";
         return;
       }
 
-      imageElement.style.display = "block"; // 画像がある場合は表示
-      prevButton.style.display = "inline-block";
-      nextButton.style.display = "inline-block";
-
+      imageElement.style.display = "block";
       const currentImage = appData.images[currentImageIndex];
       imageElement.src = currentImage.src;
       imageElement.alt =
@@ -371,8 +504,14 @@ document.addEventListener("DOMContentLoaded", () => {
         `${appData.name} screen ${currentImageIndex + 1}`;
       captionElement.textContent = currentImage.caption || "";
 
-      prevButton.disabled = currentImageIndex === 0;
-      nextButton.disabled = currentImageIndex === appData.images.length - 1;
+      if (appData.images.length <= 1) {
+        controlsElement.style.display = "none";
+      } else {
+        controlsElement.style.display = "flex";
+        counterElement.textContent = `${currentImageIndex + 1} / ${appData.images.length}`;
+        prevButton.disabled = currentImageIndex === 0;
+        nextButton.disabled = currentImageIndex === appData.images.length - 1;
+      }
     }
 
     prevButton.addEventListener("click", () => {
@@ -392,7 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // スワイプ機能
     let touchStartX = 0;
     let touchEndX = 0;
-    const swipeThreshold = 50; // スワイプと判定する最小距離 (px)
+    const swipeThreshold = 50;
 
     imageContainer.addEventListener(
       "touchstart",
@@ -413,12 +552,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const swipeDistance = touchEndX - touchStartX;
       if (Math.abs(swipeDistance) >= swipeThreshold) {
         if (swipeDistance < 0) {
-          // 左スワイプ (Next)
           if (currentImageIndex < appData.images.length - 1) {
             currentImageIndex++;
           }
         } else {
-          // 右スワイプ (Back)
           if (currentImageIndex > 0) {
             currentImageIndex--;
           }
@@ -427,7 +564,77 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    updateSliderDisplay(); // 初期表示
+    updateSliderDisplay();
     return item;
   }
+
+  // 一覧ビューを表示
+  function showOverviewView() {
+    detailView.hidden = true;
+    overviewView.hidden = false;
+    window.scrollTo({ top: savedOverviewScrollY, behavior: "auto" });
+  }
+
+  // 指定アプリの詳細ビューを表示
+  function showDetailView(appId) {
+    const appIndex = appsData.findIndex((app) => app.id === appId);
+    if (appIndex === -1) {
+      showOverviewView();
+      return;
+    }
+
+    const appData = appsData[appIndex];
+    detailContainer.innerHTML = "";
+    detailContainer.appendChild(createDetailNavBar(appIndex, false));
+    detailContainer.appendChild(createAppShowcaseElement(appData));
+    detailContainer.appendChild(createDetailNavBar(appIndex, true));
+
+    overviewView.hidden = true;
+    detailView.hidden = false;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  // ハッシュ更新による遷移
+  function navigateToDetail(appId) {
+    const targetHash = `#detail/${encodeURIComponent(appId)}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      showDetailView(appId);
+    }
+  }
+
+  function navigateToOverview() {
+    if (window.location.hash) {
+      try {
+        history.pushState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+        syncViewFromHash();
+      } catch (_err) {
+        window.location.hash = "";
+      }
+    } else {
+      showOverviewView();
+    }
+  }
+
+  function syncViewFromHash() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#detail\/(.+)$/);
+    if (match) {
+      const appId = decodeURIComponent(match[1]);
+      showDetailView(appId);
+    } else {
+      showOverviewView();
+    }
+  }
+
+  // 初期描画と履歴イベントの登録
+  renderOverview();
+  window.addEventListener("hashchange", syncViewFromHash);
+  window.addEventListener("popstate", syncViewFromHash);
+  syncViewFromHash();
 });
