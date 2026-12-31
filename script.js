@@ -264,6 +264,62 @@ document.addEventListener("DOMContentLoaded", () => {
       appUrl:
         "https://script.google.com/macros/s/AKfycbw8vpr_Xw4OLbfOixENv0W4ClTbAmBJHv2yKnIcu7iHgkSYK0DW8nXqIrmr7DoT2tI/exec",
     },
+    {
+      id: "deepseekKaiwa",
+      name: "App⑫AIと中国語会話",
+      summary:
+        "様々なテーマでAIと中国語の会話を楽しめます。",
+      description:
+        "本物の中国人と会話する前に度胸をつけるのにうってつけです。AI相手だから間違えても恥ずかしくありません。",
+      images: [
+        {
+          src: "images/deepseek会話ログイン.png",
+          caption:
+            "艾老师から連絡があったライセンスキーを入力してください。ライセンスキーはアプリ利用者のブラウザに記憶されるので、次回以降は不要です。",
+        },
+        {
+          src: "images/deepseek会話１.png",
+          caption:
+            "最初にAIがあなたに話しかけます。あなたは返答を、文字入力か音声入力で返すことができます。会話を終わる時は　结束　と入力してください。",
+        },
+        {
+          src: "images/deepseek会話終わり.png",
+          caption: "AIがあなたの会話を評価してくれます。また評価結果はクリップボードにコピーできます。",
+        },
+      ],
+      appUrl:
+        "https://tamagenai.github.io/AIdeepseek2go/",
+    },
+    {
+      id: "deepseekSyasinSakubun",
+      name: "App⑬写真で中国語学習",
+      summary:
+        "ユーザーが写真を投稿します。AIが写真を解析して写真の中の事物の名称を中国語で教えてくれます。写真の内容をAIが作文で示します。ユーザーの写真に対する作文をAIが添削してくれます。",
+      description:
+        "投稿した写真は、中国語の学習仲間と共有されます。",
+      images: [
+        {
+          src: "images/作文初期画面.jpg",
+          caption:
+            "学習仲間が投稿した最新の写真が表示されています。他の写真を見たいときはDRIVEから選択をクリックします。",
+        },
+        {
+          src: "images/作文単語一覧.jpg",
+          caption:
+            "AIが写真を解析して、中国語の単語、ピンイン、日本語訳、例文を作成してくれます。もちろん中国語の音声確認もできます。中国語の単語のお気に入り機能もあります。",
+        },
+        {
+          src: "images/作文添削.jpg",
+          caption: "あなたが写真に関して作成した中国語の作文をAIに添削してもらえます。",
+        },
+        {
+          src: "images/作文模範.jpg",
+          caption: "写真に関するAIの模範作文を見ることができます。",
+        },
+      ],
+      appUrl:
+        "https://tamagenai.github.io/AIDeepseekSAKUBUN/",
+    },
   ];
   // ----- ここまで編集してください -----
 
