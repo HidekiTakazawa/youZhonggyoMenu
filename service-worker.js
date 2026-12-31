@@ -1,75 +1,121 @@
-// キャッシュするファイルの名前とバージョンを定義
-const CACHE_NAME = 'youzhongguo-app-showcase-v21';
-// キャッシュするファイルのリスト
-const urlsToCache = [
-  './', // index.html を示す
+// キャッシュするファイルの名前とバージョンを定義（更新時はここを上げる）
+const APP_VERSION = 'v22';
+const CACHE_NAME = `youzhongguo-app-showcase-${APP_VERSION}`;
+
+// キャッシュするコアファイルのリスト
+const CORE_URLS = [
+  './',
   './index.html',
   './style.css',
   './script.js',
   './manifest.json',
   './icons/icon-192x192.png',
   './icons/icon-512x512.png'
-  // 注意: 紹介しているアプリの画像 (images/ フォルダ内の画像) は、数が多いとキャッシュサイズが
-  // 大きくなるため、ここではキャッシュ対象に含めていません。
-  // 含めたい場合は、'./images/app1_screen1.png', のようにリストに追加します。
 ];
 
 // 1. インストール処理
+// HTTPキャッシュをバイパス (cache: 'reload') して必ずサーバーから最新ファイルを取得してキャッシュする
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache);
-      })
+    caches.open(CACHE_NAME).then(async (cache) => {
+      console.log(`[SW ${APP_VERSION}] Pre-caching core files`);
+      await Promise.all(
+        CORE_URLS.map(async (url) => {
+          const request = new Request(url, { cache: 'reload' });
+          const response = await fetch(request);
+          if (!response || !response.ok) {
+            throw new Error(`Failed to fetch ${url}: ${response ? response.status : 'no response'}`);
+          }
+          await cache.put(url, response.clone());
+        })
+      );
+    })
   );
-  // ★追加: 新しいサービスワーカーが待機状態に入ったらすぐに有効化を試みる
-  // self.skipWaiting(); 
 });
-// ★★★ 追加: メッセージを受け取ったら skipWaiting を実行するリスナー ★★★
-// messageイベントリスナーを拡張
+
+// ページからのメッセージ処理（即時有効化・バージョン照会）
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.action === 'skipWaiting') {
+  if (!event.data) return;
+
+  if (event.data.action === 'skipWaiting') {
     self.skipWaiting();
+    return;
+  }
+
+  if (event.data.action === 'getVersion') {
+    const payload = { action: 'version', version: APP_VERSION };
+    if (event.ports && event.ports[0]) {
+      event.ports[0].postMessage(payload);
+    } else if (event.source) {
+      event.source.postMessage(payload);
+    }
   }
 });
 
-// 2. フェッチイベント（リクエストがあった場合）の処理
+// コアファイル判定（HTML / CSS / JS / manifest）
+function isCoreAssetRequest(request, url) {
+  if (request.mode === 'navigate') return true;
+  const pathname = url.pathname;
+  return (
+    pathname.endsWith('/') ||
+    pathname.endsWith('.html') ||
+    pathname.endsWith('.css') ||
+    pathname.endsWith('.js') ||
+    pathname.endsWith('manifest.json')
+  );
+}
+
+// 2. フェッチイベントの処理
 self.addEventListener('fetch', (event) => {
-  // ★★★ ここからが重要な変更点 ★★★
+  const { request } = event;
 
-  // chrome-extension:// スキームのリクエストはキャッシュ対象外にする
-  if (event.request.url.startsWith('chrome-extension://')) {
-    return; // 何もせず、ブラウザのデフォルトのフェッチ動作に任せる
-  }
+  // GET 以外や http/https 以外（chrome-extension:// 等）は対象外
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
+  // 外部オリジン（GAS・他GitHub Pagesなど）はブラウザ標準に任せる
+  if (url.origin !== self.location.origin) return;
 
-  // ナビゲーションリクエスト（ページの読み込み）の場合
-  if (event.request.mode === 'navigate') {
-    // 常にネットワークからの取得を優先する（ネットワークファースト戦略）
+  // HTML / CSS / JS / manifest はネットワークファースト（cache: 'no-cache'）で統一
+  // → HTMLとJS/CSSのバージョン不整合を防ぎ、オンライン時は常に最新を反映
+  // ※ navigate モードの Request を new Request(request, init) に渡すと仕様上 TypeError になるため URL 文字列で取得する
+  if (isCoreAssetRequest(request, url)) {
     event.respondWith(
-      fetch(event.request).catch(() => {
-        // オフラインの場合はキャッシュから index.html を返す
-        return caches.match('./index.html');
-      })
+      fetch(request.url, { cache: 'no-cache' })
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            const cacheKey = request.mode === 'navigate' ? './index.html' : request;
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(cacheKey, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          if (request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          throw new Error('Offline and not cached');
+        })
     );
     return;
   }
 
-  // ナビゲーションリクエスト以外（CSS, JS, 画像など）の場合
-  // キャッシュファースト戦略
+  // 画像・アイコン等の静的アセットはキャッシュファースト
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      // キャッシュにあればそれを返す
-      if (response) {
-        return response;
+    caches.match(request).then((cachedResponse) => {
+      if (cachedResponse) {
+        return cachedResponse;
       }
-      // キャッシュになければネットワークから取得し、キャッシュに追加
-      return fetch(event.request).then((networkResponse) => {
+      return fetch(request).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
+            cache.put(request, responseToCache);
           });
         }
         return networkResponse;
@@ -78,22 +124,20 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// activateイベント
+// 3. アクティベート処理（古いキャッシュの削除とクライアント制御の引き継ぎ）
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME) {
-            console.log('Service Worker: Deleting old cache:', cacheName);
+            console.log(`[SW ${APP_VERSION}] Deleting old cache:`, cacheName);
             return caches.delete(cacheName);
           }
         })
       );
     }).then(() => {
-      console.log('Service Worker: Claiming clients.');
-      // ★★★ clients.claim() は、開かれている全てのクライアントに即座に通知を送るわけではない。
-      // ★★★ そのため、この後、ページ側と連携してリロードするのが確実。
+      console.log(`[SW ${APP_VERSION}] Claiming clients.`);
       return self.clients.claim();
     })
   );

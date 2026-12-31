@@ -348,30 +348,77 @@ footer p {
     margin: 0;
 }
 
+.footer-meta {
+    margin-top: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.82em;
+    color: #ccc;
+}
+
+.sw-version {
+    opacity: 0.9;
+}
+
+.check-update-button {
+    background-color: transparent;
+    color: #e2e6ea;
+    border: 1px solid #6c757d;
+    border-radius: 4px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.check-update-button:hover,
+.check-update-button:focus-visible {
+    background-color: #495057;
+    color: #ffffff;
+}
+
+.update-status {
+    color: #9ad1ff;
+}
+
 /* ★追加: 更新通知のスタイル */
 .update-notification {
     display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     position: fixed;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 24px);
     background-color: #2c3e50;
     color: white;
-    padding: 15px 20px;
+    padding: 12px 16px;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     z-index: 1000;
-    font-size: 0.9em;
+    font-size: 0.92em;
 }
 
 .update-notification button {
     background-color: #3498db;
     color: white;
     border: none;
-    padding: 8px 12px;
-    margin-left: 15px;
+    padding: 8px 16px;
     border-radius: 4px;
     cursor: pointer;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.update-notification button:disabled {
+    background-color: #6c8ea8;
+    cursor: default;
 }
 
 /* スマホなど画面幅が小さい場合 */

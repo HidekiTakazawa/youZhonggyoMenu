@@ -41,102 +41,226 @@
 
     <footer>
         <p>このアプリは游中国アプリ作成者が運営しています。</p>
+        <div class="footer-meta">
+            <span id="sw-version" class="sw-version"></span>
+            <button type="button" id="check-update-button" class="check-update-button">更新を確認</button>
+            <span id="update-status" class="update-status" aria-live="polite"></span>
+        </div>
     </footer>
     <!-- ★追加: 更新通知用のUI -->
-    <div id="update-notification" class="update-notification">
-        新しいバージョンが利用可能です。
-        <button id="update-button">更新</button>
+    <div id="update-notification" class="update-notification" role="alert">
+        <span class="update-notification-text">新しいバージョンが利用可能です。</span>
+        <button type="button" id="update-button">更新</button>
     </div>
     <!-- ★追加: インストールボタン（初期状態は非表示） -->
     <button id="install-button" style="display: none; position: fixed; bottom: 80px; right: 20px; z-index: 1000; padding: 12px 24px; background-color: #007bff; color: white; border: none; border-radius: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); cursor: pointer; font-weight: bold;">
         アプリをインストール
     </button>
-    <!-- サービスワーカーの登録スクリプト (最終提案版) -->
+    <!-- サービスワーカーの登録・更新監視スクリプト (Android / iPhone / PC 対応版) -->
     <script>
         if ('serviceWorker' in navigator) {
+            let swRegistration = null;
+            let refreshing = false;
+            let lastUpdateCheckAt = 0;
+            const trackedWorkers = new WeakSet();
+
+            const reloadOnce = () => {
+                if (refreshing) return;
+                refreshing = true;
+                window.location.reload();
+            };
+
+            const setUpdateStatus = (message, clearAfterMs = 0) => {
+                const statusEl = document.getElementById('update-status');
+                if (!statusEl) return;
+                statusEl.textContent = message;
+                if (clearAfterMs > 0) {
+                    setTimeout(() => {
+                        if (statusEl.textContent === message) {
+                            statusEl.textContent = '';
+                        }
+                    }, clearAfterMs);
+                }
+            };
+
+            const requestActiveVersion = (worker) => {
+                const versionEl = document.getElementById('sw-version');
+                if (!versionEl || !worker) return;
+                try {
+                    const channel = new MessageChannel();
+                    channel.port1.onmessage = (event) => {
+                        if (event.data && event.data.version) {
+                            versionEl.textContent = `Ver: ${event.data.version}`;
+                        }
+                    };
+                    worker.postMessage({ action: 'getVersion' }, [channel.port2]);
+                } catch (err) {
+                    console.warn('Failed to fetch SW version:', err);
+                }
+            };
+
             const showUpdateNotification = (registration) => {
                 const notification = document.getElementById('update-notification');
                 const updateButton = document.getElementById('update-button');
+                if (!notification || !updateButton) return;
 
                 const newUpdateButton = updateButton.cloneNode(true);
+                newUpdateButton.disabled = false;
+                newUpdateButton.textContent = '更新';
                 updateButton.parentNode.replaceChild(newUpdateButton, updateButton);
 
                 newUpdateButton.addEventListener('click', () => {
                     const waitingWorker = registration.waiting;
+                    newUpdateButton.disabled = true;
+                    newUpdateButton.textContent = '更新中...';
+
                     if (waitingWorker) {
-                        // 更新の意思表示としてメッセージを送信
+                        // iOS Safari等で controllerchange が遅延・未発火するケースへの対策
+                        waitingWorker.addEventListener('statechange', () => {
+                            if (waitingWorker.state === 'activated') {
+                                reloadOnce();
+                            }
+                        });
                         waitingWorker.postMessage({ action: 'skipWaiting' });
+                        // 念のための安全フォールバック
+                        setTimeout(reloadOnce, 2000);
+                    } else {
+                        reloadOnce();
                     }
                 });
-                notification.style.display = 'block';
+
+                notification.style.display = 'flex';
+                setUpdateStatus('新しいバージョンがあります');
+            };
+
+            const trackInstallingWorker = (worker, registration) => {
+                if (!worker || trackedWorkers.has(worker)) return;
+                trackedWorkers.add(worker);
+
+                const handleState = () => {
+                    if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                        showUpdateNotification(registration);
+                    }
+                };
+
+                worker.addEventListener('statechange', handleState);
+                handleState();
+            };
+
+            const inspectRegistration = (registration) => {
+                if (!registration) return false;
+                if (registration.waiting) {
+                    showUpdateNotification(registration);
+                    return true;
+                }
+                if (registration.installing) {
+                    trackInstallingWorker(registration.installing, registration);
+                    return true;
+                }
+                return false;
+            };
+
+            const checkForUpdate = async ({ manual = false } = {}) => {
+                if (!swRegistration) return;
+                const now = Date.now();
+                // 自動チェックは短時間の連続実行を抑制（10秒間隔）
+                if (!manual && now - lastUpdateCheckAt < 10000) return;
+                lastUpdateCheckAt = now;
+
+                if (manual) {
+                    setUpdateStatus('確認中...');
+                }
+
+                try {
+                    await swRegistration.update();
+                    const found = inspectRegistration(swRegistration);
+                    if (manual && !found) {
+                        setUpdateStatus('最新バージョンです', 3000);
+                    }
+                } catch (error) {
+                    console.warn('Service Worker update check failed:', error);
+                    if (manual) {
+                        setUpdateStatus('確認できませんでした', 3000);
+                    }
+                }
             };
 
             const registerSW = async () => {
                 try {
-                    const registration = await navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' });
-                    
-                    // ページ読み込み時点ですでに待機中のSWがいる場合
-                    if (registration.waiting) {
-                        showUpdateNotification(registration);
-                        return;
-                    }
+                    const registration = await navigator.serviceWorker.register('./service-worker.js', {
+                        updateViaCache: 'none'
+                    });
+                    swRegistration = registration;
 
-                    // 稼働中に新しいSWがインストールされた場合
+                    // 稼働中SWのバージョンを表示
+                    requestActiveVersion(navigator.serviceWorker.controller || registration.active);
+
+                    // updatefound リスナーは常に登録する（waiting がいても return しない）
                     registration.addEventListener('updatefound', () => {
-                        const newWorker = registration.installing;
-                        newWorker.addEventListener('statechange', () => {
-                            // 待機状態になったら更新UIを表示
-                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                showUpdateNotification(registration);
-                            }
-                        });
+                        trackInstallingWorker(registration.installing, registration);
                     });
 
+                    // 登録完了時点で既に waiting または installing のSWを取りこぼさない
+                    inspectRegistration(registration);
+
+                    // 初回起動直後にも明示的に更新確認を実行
+                    checkForUpdate();
                 } catch (error) {
                     console.error('Service Worker registration failed:', error);
                 }
             };
-            
-            // ★★★ ここからが重要な変更点 ★★★
+
             // サービスワーカーが切り替わったことを検知してリロードする
-            let refreshing = false;
             navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (refreshing) return;
-                console.log('Controller changed. Forcing reload.');
-                // ★★★ window.location.reload(true) は非推奨になったため、
-                // ★★★ サービスワーカー側でのナビゲーションリクエスト制御が本命です。
-                // ★★★ そのため、この行は変更しませんが、重要性を再認識します。
-                window.location.reload(); 
-                refreshing = true;
+                console.log('Controller changed. Reloading page.');
+                reloadOnce();
             });
 
-            // ページが読み込まれた後にSWを登録
-            window.addEventListener('load', registerSW);
+            // Android / iPhone のバックグラウンド復帰・PWA再表示時に必ず更新確認する
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    checkForUpdate();
+                }
+            });
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) {
+                    checkForUpdate({ manual: false });
+                }
+            });
+            window.addEventListener('focus', () => {
+                checkForUpdate();
+            });
+            window.addEventListener('online', () => {
+                checkForUpdate();
+            });
+
+            // 手動「更新を確認」ボタン
+            const checkUpdateBtn = document.getElementById('check-update-button');
+            if (checkUpdateBtn) {
+                checkUpdateBtn.addEventListener('click', () => {
+                    checkForUpdate({ manual: true });
+                });
+            }
+
+            // load を待たず即座に登録を開始（モバイル回線で画像読み込み中に離脱しても実行される）
+            registerSW();
 
             // ★★★ 追加: インストールプロンプトの制御 ★★★
             let deferredPrompt;
             const installButton = document.getElementById('install-button');
 
-            // ブラウザが「インストール可能」と判定した時に発生するイベント
             window.addEventListener('beforeinstallprompt', (e) => {
-                // ブラウザ標準のインストールプロンプト（アドレスバーの表示など）を一旦キャンセル
                 e.preventDefault();
-                // イベントを保持しておく（後でボタンを押した時に使うため）
                 deferredPrompt = e;
-                // インストールボタンを表示
                 installButton.style.display = 'block';
             });
 
             installButton.addEventListener('click', async () => {
                 if (!deferredPrompt) return;
-                // 保持しておいたプロンプトを表示
                 deferredPrompt.prompt();
-                // ユーザーの応答（インストールする/しない）を待機
                 const { outcome } = await deferredPrompt.userChoice;
                 console.log(`User response to the install prompt: ${outcome}`);
-                // プロンプトは一度しか使えないため破棄
                 deferredPrompt = null;
-                // ボタンを非表示にする
                 installButton.style.display = 'none';
             });
 
