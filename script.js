@@ -1,11 +1,59 @@
 // script.js
 document.addEventListener("DOMContentLoaded", () => {
+  // カテゴリ定義（一覧のタグ・アクセントカラー・絞り込みに使用）
+  const CATEGORY_CONFIG = {
+    vocab: {
+      label: "単語学習",
+      icon: "📖",
+      color: "#10b981",
+      bg: "#ecfdf5",
+      text: "#047857",
+    },
+    conversation: {
+      label: "会話・発音",
+      icon: "💬",
+      color: "#3b82f6",
+      bg: "#eff6ff",
+      text: "#1d4ed8",
+    },
+    quiz: {
+      label: "クイズ・文法",
+      icon: "📝",
+      color: "#f59e0b",
+      bg: "#fffbeb",
+      text: "#b45309",
+    },
+    culture: {
+      label: "文化・エンタメ",
+      icon: "🎵",
+      color: "#ec4899",
+      bg: "#fdf2f8",
+      text: "#be185d",
+    },
+    ai: {
+      label: "AI学習",
+      icon: "🤖",
+      color: "#8b5cf6",
+      bg: "#f5f3ff",
+      text: "#6d28d9",
+    },
+    other: {
+      label: "学習アプリ",
+      icon: "📱",
+      color: "#64748b",
+      bg: "#f1f5f9",
+      text: "#334155",
+    },
+  };
+
   // ----- ここから編集してください -----
   // 各アプリの情報を記述します。
   // id: HTML要素のIDやURLハッシュとして使用 (ユニークな英数字の文字列にしてください)
   // name: アプリの正式名称
+  // category: カテゴリキー ("vocab" / "conversation" / "quiz" / "culture" / "ai" / 省略時は "other")
   // summary: 一覧画面に表示する短い概要（省略した場合は description が使われます）
   // description: 詳細画面に表示するアプリの紹介文
+  // thumbnailIndex: 一覧サムネイルに使う images の番号（0始まり・省略時は 0。1枚目以外を使いたいときだけ指定）
   // images: 詳細画面に表示する画像の配列。各画像は { src: "画像のパス", caption: "画像の説明文" } の形式です。
   //         画像パスは "images/ファイル名.png" のように指定します。
   // appUrl: アプリへジャンプするためのURL
@@ -13,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "chinese-conversation-master",
       name: "App①教科書の会話文",
+      category: "conversation",
       summary:
         "各課の会話文を確認し、中国語の音声を聴きながら学習できるアプリです。",
       description:
@@ -30,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "tango-trainer",
       name: "App②単語カード",
+      category: "vocab",
       summary:
         "日本語→中国語・ピンインの単語カード学習。音声確認・辞書検索・ピンイン入力問題に対応。",
       description:
@@ -55,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "newtango-trainer",
       name: "App➂新単語カード",
+      category: "vocab",
       summary:
         "表裏切替・レッスン一覧・全課検索・My単語帳機能を備えた多機能な単語カードアプリ。",
       description:
@@ -87,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "sentence-builder",
       name: "App④トレーニングクイズ（4択問題）",
+      category: "quiz",
       summary:
         "各課の学習内容を4択クイズで復習。AI作成の画像・スライド・音声解説も見られます。",
       description:
@@ -108,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "omakenochizuapp",
       name: "App⑤中国地図",
+      category: "culture",
       summary:
         "中国各地の省の情報を地図から学べ、関連するYouTube動画へも移動できるアプリです。",
       description:
@@ -125,6 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "cyuugokugobunnpou4taku",
       name: "App⑥中国文法4択",
+      category: "quiz",
       summary:
         "中国語の文法を4択問題で学習でき、理解を助ける画像やスライドも確認できます。",
       description:
@@ -149,6 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "ziyouShuShuo",
       name: "App⑦自由说中文",
+      category: "conversation",
       summary:
         "入力した中国語の発音を聴いてから音声入力で発音チェック＆練習記録をコピーできるアプリ。",
       description:
@@ -173,6 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "youZhongguohuihua",
       name: "App⑧游中国会话",
+      category: "conversation",
       summary:
         "各課の会話文の音声確認に加え、音声入力による発音評価と練習記録のコピーができます。",
       description:
@@ -194,6 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "zhongwenshengcilocal",
       name: "App⑨中文生词·Local",
+      category: "vocab",
       summary:
         "撮影した写真からAI解析で自分専用の単語帳を作成。音声再生やフラッシュカード学習に対応。",
       description:
@@ -216,6 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "zhongwenge",
       name: "App⑩中国歌",
+      category: "culture",
       summary:
         "中国の歌をYouTubeで楽しみながら、歌で使われている中国語の単語を学習できるアプリです。",
       description:
@@ -241,6 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "zhongwentangshi",
       name: "App⑪中国漢詩",
+      category: "culture",
       summary:
         "唐詩三百首のピンイン付き全文表示・AIによる感情豊かな朗読・単語学習ができるアプリです。",
       description:
@@ -267,8 +326,9 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "deepseekKaiwa",
       name: "App⑫AIと中国語会話",
-      summary:
-        "様々なテーマでAIと中国語の会話を楽しめます。",
+      category: "ai",
+      thumbnailIndex: 1, // 1枚目はログイン画面のため2枚目を使用
+      summary: "様々なテーマでAIと中国語の会話を楽しめます。",
       description:
         "本物の中国人と会話する前に度胸をつけるのにうってつけです。AI相手だから間違えても恥ずかしくありません。",
       images: [
@@ -284,19 +344,19 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           src: "images/deepseek会話終わり.png",
-          caption: "AIがあなたの会話を評価してくれます。また評価結果はクリップボードにコピーできます。",
+          caption:
+            "AIがあなたの会話を評価してくれます。また評価結果はクリップボードにコピーできます。",
         },
       ],
-      appUrl:
-        "https://tamagenai.github.io/AIdeepseek2go/",
+      appUrl: "https://tamagenai.github.io/AIdeepseek2go/",
     },
     {
       id: "deepseekSyasinSakubun",
       name: "App⑬写真で中国語学習",
+      category: "ai",
       summary:
         "ユーザーが写真を投稿します。AIが写真を解析して写真の中の事物の名称を中国語で教えてくれます。写真の内容をAIが作文で示します。ユーザーの写真に対する作文をAIが添削してくれます。",
-      description:
-        "投稿した写真は、中国語の学習仲間と共有されます。",
+      description: "投稿した写真は、中国語の学習仲間と共有されます。",
       images: [
         {
           src: "images/作文初期画面.jpg",
@@ -310,21 +370,22 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         {
           src: "images/作文添削.jpg",
-          caption: "あなたが写真に関して作成した中国語の作文をAIに添削してもらえます。",
+          caption:
+            "あなたが写真に関して作成した中国語の作文をAIに添削してもらえます。",
         },
         {
           src: "images/作文模範.jpg",
           caption: "写真に関するAIの模範作文を見ることができます。",
         },
       ],
-      appUrl:
-        "https://tamagenai.github.io/AIDeepseekSAKUBUN/",
+      appUrl: "https://tamagenai.github.io/AIDeepseekSAKUBUN/",
     },
   ];
   // ----- ここまで編集してください -----
 
   const appCountElement = document.getElementById("app-count");
   const overviewView = document.getElementById("app-overview-view");
+  const categoryFilterContainer = document.getElementById("category-filter");
   const overviewGrid = document.getElementById("app-overview-grid");
   const detailView = document.getElementById("app-detail-view");
   const detailContainer = document.getElementById("app-detail-container");
@@ -340,6 +401,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let savedOverviewScrollY = 0;
+  let activeCategory = "all";
+
+  function getCategoryMeta(categoryKey) {
+    return CATEGORY_CONFIG[categoryKey] || CATEGORY_CONFIG.other;
+  }
+
+  function applyCategoryTheme(element, categoryMeta) {
+    element.style.setProperty("--cat-color", categoryMeta.color);
+    element.style.setProperty("--cat-bg", categoryMeta.bg);
+    element.style.setProperty("--cat-text", categoryMeta.text);
+  }
+
+  // サムネイル画像パスを取得（thumbnail > images[thumbnailIndex] > images[0]）
+  function getThumbnailSrc(appData) {
+    if (appData.thumbnail) return appData.thumbnail;
+    if (!appData.images || appData.images.length === 0) return "";
+    const idx =
+      typeof appData.thumbnailIndex === "number" &&
+      appData.thumbnailIndex >= 0 &&
+      appData.thumbnailIndex < appData.images.length
+        ? appData.thumbnailIndex
+        : 0;
+    return appData.images[idx].src || "";
+  }
 
   // iPhoneでの動作を考慮した外部アプリ遷移ヘルパー
   function openAppUrl(event, url) {
@@ -354,13 +439,113 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  function createCategoryBadge(categoryMeta) {
+    const badge = document.createElement("span");
+    badge.className = "category-badge";
+    badge.textContent = `${categoryMeta.icon} ${categoryMeta.label}`;
+    return badge;
+  }
+
+  // カテゴリ絞り込みボタンを生成
+  function renderCategoryFilter() {
+    if (!categoryFilterContainer) return;
+    categoryFilterContainer.innerHTML = "";
+
+    const counts = {};
+    appsData.forEach((app) => {
+      const key = app.category && CATEGORY_CONFIG[app.category] ? app.category : "other";
+      counts[key] = (counts[key] || 0) + 1;
+    });
+
+    const filterItems = [
+      { key: "all", label: "すべて", icon: "✨", color: "#6d4aff", count: appsData.length },
+    ];
+    Object.keys(CATEGORY_CONFIG).forEach((key) => {
+      if (counts[key]) {
+        const meta = CATEGORY_CONFIG[key];
+        filterItems.push({
+          key,
+          label: meta.label,
+          icon: meta.icon,
+          color: meta.color,
+          count: counts[key],
+        });
+      }
+    });
+
+    filterItems.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className =
+        item.key === activeCategory
+          ? "category-filter-btn is-active"
+          : "category-filter-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", item.key === activeCategory ? "true" : "false");
+      btn.style.setProperty("--filter-color", item.color);
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = `${item.icon} ${item.label}`;
+      btn.appendChild(labelSpan);
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "category-filter-count";
+      countSpan.textContent = `(${item.count})`;
+      btn.appendChild(countSpan);
+
+      btn.addEventListener("click", () => {
+        activeCategory = item.key;
+        renderCategoryFilter();
+        renderOverview();
+      });
+
+      categoryFilterContainer.appendChild(btn);
+    });
+  }
+
   // 一覧カードを生成
   function createAppOverviewCard(appData) {
+    const categoryMeta = getCategoryMeta(appData.category);
     const card = document.createElement("article");
     card.className = "app-overview-card";
+    applyCategoryTheme(card, categoryMeta);
 
-    const header = document.createElement("div");
-    header.className = "overview-card-header";
+    const body = document.createElement("div");
+    body.className = "overview-card-body";
+
+    // 左側: ミニサムネイル（クリックで詳細表示へ）
+    const thumbBtn = document.createElement("button");
+    thumbBtn.type = "button";
+    thumbBtn.className = "overview-card-thumb-btn";
+    thumbBtn.title = `「${appData.name}」の詳細を見る`;
+    thumbBtn.setAttribute("aria-label", `${appData.name}の詳細を見る`);
+
+    const thumbSrc = getThumbnailSrc(appData);
+    if (thumbSrc) {
+      const thumbImg = document.createElement("img");
+      thumbImg.className = "overview-card-thumb";
+      thumbImg.src = thumbSrc;
+      thumbImg.alt = `${appData.name}の画面イメージ`;
+      thumbImg.loading = "lazy";
+      thumbImg.decoding = "async";
+      thumbBtn.appendChild(thumbImg);
+    } else {
+      const fallback = document.createElement("span");
+      fallback.className = "overview-card-thumb-fallback";
+      fallback.textContent = categoryMeta.icon;
+      thumbBtn.appendChild(fallback);
+    }
+
+    thumbBtn.addEventListener("click", () => {
+      savedOverviewScrollY = window.scrollY;
+      navigateToDetail(appData.id);
+    });
+    body.appendChild(thumbBtn);
+
+    // 右側: カテゴリタグ＋タイトルリンク＋概要
+    const content = document.createElement("div");
+    content.className = "overview-card-content";
+    content.appendChild(createCategoryBadge(categoryMeta));
 
     const title = document.createElement("h2");
     title.className = "overview-card-title";
@@ -383,14 +568,17 @@ document.addEventListener("DOMContentLoaded", () => {
       openAppUrl(event, appData.appUrl),
     );
     title.appendChild(titleLink);
-    header.appendChild(title);
-    card.appendChild(header);
+    content.appendChild(title);
 
     const summary = document.createElement("p");
     summary.className = "overview-card-summary";
     summary.textContent = appData.summary || appData.description;
-    card.appendChild(summary);
+    content.appendChild(summary);
 
+    body.appendChild(content);
+    card.appendChild(body);
+
+    // 下部: アクションボタン
     const actions = document.createElement("div");
     actions.className = "overview-card-actions";
 
@@ -422,7 +610,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // 一覧ビューを描画
   function renderOverview() {
     overviewGrid.innerHTML = "";
-    appsData.forEach((appData) => {
+    const filteredApps =
+      activeCategory === "all"
+        ? appsData
+        : appsData.filter((app) => {
+            const key =
+              app.category && CATEGORY_CONFIG[app.category]
+                ? app.category
+                : "other";
+            return key === activeCategory;
+          });
+
+    filteredApps.forEach((appData) => {
       overviewGrid.appendChild(createAppOverviewCard(appData));
     });
   }
@@ -475,9 +674,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 既存のアプリ詳細紹介要素を生成
   function createAppShowcaseElement(appData) {
+    const categoryMeta = getCategoryMeta(appData.category);
     const item = document.createElement("div");
     item.className = "app-showcase-item";
     item.id = `${appData.id}-showcase`;
+    applyCategoryTheme(item, categoryMeta);
+
+    item.appendChild(createCategoryBadge(categoryMeta));
 
     const nameElement = document.createElement("h2");
     nameElement.className = "app-name";
@@ -689,6 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 初期描画と履歴イベントの登録
+  renderCategoryFilter();
   renderOverview();
   window.addEventListener("hashchange", syncViewFromHash);
   window.addEventListener("popstate", syncViewFromHash);

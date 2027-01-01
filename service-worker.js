@@ -1,5 +1,5 @@
 // キャッシュするファイルの名前とバージョンを定義（更新時はここを上げる）
-const APP_VERSION = 'v22';
+const APP_VERSION = 'v23';
 const CACHE_NAME = `youzhongguo-app-showcase-${APP_VERSION}`;
 
 // キャッシュするコアファイルのリスト

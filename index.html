@@ -25,7 +25,10 @@
     <main>
         <!-- 初期表示: アプリ一覧ビュー -->
         <section id="app-overview-view" class="app-overview-view" aria-label="アプリ一覧">
-            <p class="overview-intro">アプリ名または「アプリを開く」から直接起動できます。使い方は「詳細を見る」で確認できます。</p>
+            <p class="overview-intro">アプリ名や「アプリを開く」から直接起動、サムネイルや「詳細を見る」で使い方を確認できます。</p>
+            <div id="category-filter" class="category-filter" role="tablist" aria-label="カテゴリで絞り込み">
+                <!-- カテゴリ絞り込みボタンはJavaScriptで動的に生成されます -->
+            </div>
             <div id="app-overview-grid" class="app-overview-grid">
                 <!-- アプリ一覧カードはここにJavaScriptで動的に生成されます -->
             </div>
