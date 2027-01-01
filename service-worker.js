@@ -1,6 +1,9 @@
-// キャッシュするファイルの名前とバージョンを定義（更新時はここを上げる）
-const APP_VERSION = 'v23';
-const CACHE_NAME = `youzhongguo-app-showcase-${APP_VERSION}`;
+// キャッシュするファイルの名前とバージョンを定義
+// ・更新時は APP_VERSION を上げる
+// ・他アプリへ流用する際は CACHE_PREFIX をアプリ固有の名前に変更する
+const APP_VERSION = 'v24';
+const CACHE_PREFIX = 'youzhongguo-app-showcase-';
+const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 
 // キャッシュするコアファイルのリスト
 const CORE_URLS = [
@@ -124,13 +127,14 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// 3. アクティベート処理（古いキャッシュの削除とクライアント制御の引き継ぎ）
+// 3. アクティベート処理（自アプリの古いキャッシュのみ削除し、クライアント制御を引き継ぐ）
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
+          // 同一ドメイン上の別アプリのキャッシュを消さないよう、CACHE_PREFIX が一致するものだけ削除
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             console.log(`[SW ${APP_VERSION}] Deleting old cache:`, cacheName);
             return caches.delete(cacheName);
           }
