@@ -380,6 +380,22 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
       appUrl: "https://tamagenai.github.io/AIDeepseekSAKUBUN/",
     },
+    {
+      id: "aiCalendar", // 例: アプリ4のID
+      name: "App⑭カレンダーアプリ",
+      category: "culture",
+      summary: "旧暦の月日を入力すると、干支、二十四節気、月齢、旧暦の月日が表示されます。",
+      description:
+        "中華人民共和個の旧暦を学習するアプリです。旧暦の月日を入力すると、干支、二十四節気、月齢、旧暦の月日が表示されます。旧暦の月日を入力することで、干支、二十四節気、月齢が表示されます。",
+      images: [
+        {
+          src: "images/aiCalendar.png",
+          caption: "アプリの初期画面です。",
+        },
+       
+      ],
+      appUrl: "https://hidekitakazawa.github.io/aiCalendar/",
+    },
   ];
   // ----- ここまで編集してください -----
 

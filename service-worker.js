@@ -1,7 +1,7 @@
 // キャッシュするファイルの名前とバージョンを定義
 // ・更新時は APP_VERSION を上げる
 // ・他アプリへ流用する際は CACHE_PREFIX をアプリ固有の名前に変更する
-const APP_VERSION = 'v24';
+const APP_VERSION = 'v25';
 const CACHE_PREFIX = 'youzhongguo-app-showcase-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 
